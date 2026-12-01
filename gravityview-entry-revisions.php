@@ -3,7 +3,7 @@
  * Plugin Name:         GravityView - Gravity Forms Entry Revisions
  * Plugin URI:          https://gravityview.co/extensions/entry-revisions/
  * Description:         Track changes to Gravity Forms entries and restore from previous revisions. Requires Gravity Forms 2.0 or higher.
- * Version:             1.2.2
+ * Version:             1.2.3
  * Author:              GravityView
  * Author URI:          https://gravityview.co
  * Text Domain:         gv-entry-revisions
@@ -273,7 +273,7 @@ class GWP_GV_Entry_Revisions {
 						if ( is_array( $old_value_arr ) ) {
 							foreach ( $old_value_arr as $_key => $row ) {
 								$old_value .= 'Row ' . ( $_key + 1 ) . ': ';
-								$row        = array_values( $row );
+								$row        = is_array( $row ) ? array_values( $row ) : array( $row );
 								$old_value .= implode( ', ', $row ) . "\r\n";
 							}
 						}
@@ -286,7 +286,7 @@ class GWP_GV_Entry_Revisions {
 						if ( is_array( $new_value_arr ) ) {
 							foreach ( $new_value_arr as $_key => $row ) {
 								$new_value .= 'Row ' . ( $_key + 1 ) . ': ';
-								$row        = array_values( $row );
+								$row        = is_array( $row ) ? array_values( $row ) : array( $row );
 								$new_value .= implode( ', ', $row ) . "\r\n";
 							}
 						}

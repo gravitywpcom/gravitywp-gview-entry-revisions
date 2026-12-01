@@ -16,6 +16,9 @@ Track changes to Gravity Forms entries and restore from previous revisions. Requ
 4. You'll see a "Revisions" meta box on the entries page. Click the link next to the revision to compare versions, and restore.
 
 == Changelog ==
+= 1.2.3 =
+- Fix fatal error when editing a single-column List field.
+
 = 1.2.2 =
 - Removed trigger form id from note title.
 
